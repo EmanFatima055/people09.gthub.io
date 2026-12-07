@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#101b25">
+  <title>PeoplePulse — Discover Real People</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <div class="ambient ambient-one"></div>
+  <div class="ambient ambient-two"></div>
+
+  <header class="topbar">
+    <a class="brand" href="#" aria-label="PeoplePulse home">
+      <span class="brand-mark">P</span>
+      <span>people<span class="brand-accent">pulse</span><small>DISCOVER HUMAN CONNECTIONS</small></span>
+    </a>
+    <div class="topbar-right">
+      <span class="api-status"><i></i> RANDOMUSER API CONNECTED</span>
+      <button class="favorites-toggle" id="favoritesToggle" type="button">
+        <span aria-hidden="true">♡</span> Saved <b id="favoriteCount">0</b>
+      </button>
+    </div>
+  </header>
+
+  <main class="page-shell">
+    <section class="intro">
+      <div class="eyebrow"><span></span> A WORLD OF PEOPLE, ONE CLICK AWAY</div>
+      <h1>Every face has a <em>story.</em></h1>
+      <p>Meet someone new from somewhere in the world. Discover their profile, save your favourites and explore another connection.</p>
+    </section>
+
+    <section class="workspace" aria-label="Random user generator">
+      <aside class="side-panel">
+        <div class="panel-kicker">YOUR DISCOVERY</div>
+        <div class="discovery-number"><strong id="sessionCount">0</strong><span>profiles<br>discovered</span></div>
+        <div class="side-divider"></div>
+        <p class="side-title">How it works</p>
+        <div class="step"><span>01</span><p>Fetch a random profile from the RandomUser API.</p></div>
+        <div class="step"><span>02</span><p>Explore real profile information and location.</p></div>
+        <div class="step"><span>03</span><p>Save favourites or navigate your discoveries.</p></div>
+        <div class="side-note"><span>✦</span> Every refresh brings a new possibility.</div>
+      </aside>
+
+      <section class="profile-area">
+        <div class="section-heading">
+          <div><span class="panel-kicker">YOUR NEXT CONNECTION</span><h2>Meet someone new</h2></div>
+          <span class="live-badge"><i></i> LIVE DATA</span>
+        </div>
+
+        <article class="profile-card" id="profileCard" aria-live="polite">
+          <div class="loading-state" id="loadingState">
+            <div class="loader-ring"></div>
+            <strong>Finding your connection</strong>
+            <span>Fetching a real profile from the internet…</span>
+          </div>
+
+          <div class="error-state" id="errorState" hidden>
+            <div class="error-symbol">!</div>
+            <h3>Connection interrupted</h3>
+            <p id="errorText">We couldn't load a profile right now.</p>
+            <button class="retry-button" id="retryButton" type="button">Try again</button>
+          </div>
+
+          <div class="profile-content" id="profileContent" hidden>
+            <div class="profile-cover">
+              <span class="profile-tag"><i></i> RANDOM PROFILE</span>
+              <button class="icon-button favorite-button" id="favoriteButton" type="button" aria-label="Save this profile" title="Save profile">♡</button>
+              <div class="portrait-wrap"><img id="userImage" src="" alt="Random user's portrait"></div>
+            </div>
+            <div class="identity">
+              <span class="micro-label">HELLO, I'M</span>
+              <h3 id="userName">—</h3>
+              <p id="userLocationLine">—</p>
+            </div>
+            <div class="profile-details">
+              <div class="detail-item"><span class="detail-icon">✉</span><div><small>EMAIL ADDRESS</small><strong id="userEmail">—</strong></div><button id="copyEmail" class="copy-button" type="button" aria-label="Copy email" title="Copy email">▢</button></div>
+              <div class="detail-item"><span class="detail-icon">⌖</span><div><small>LOCATION</small><strong id="userLocation">—</strong></div></div>
+              <div class="detail-item"><span class="detail-icon">♙</span><div><small>AGE & GENDER</small><strong id="userAgeGender">—</strong></div></div>
+              <div class="detail-item"><span class="detail-icon">☎</span><div><small>PHONE</small><strong id="userPhone">—</strong></div></div>
+            </div>
+            <div class="profile-foot"><span id="userNationality">PROFILE FROM THE WORLD</span><span class="verified-mark">● RANDOMUSER.ME</span></div>
+          </div>
+        </article>
+
+        <div class="action-row">
+          <button class="nav-button" id="previousButton" type="button" aria-label="Previous profile" disabled>←</button>
+          <button class="primary-button" id="loadButton" type="button"><span class="button-label">Discover another</span><span class="button-arrow">↗</span></button>
+          <button class="nav-button" id="nextButton" type="button" aria-label="Next profile" disabled>→</button>
+        </div>
+        <div class="history-line"><span id="historyText">Your discovery journey starts here</span><span class="keyboard-hint">TIP: SAVE PROFILES YOU LIKE</span></div>
+      </section>
+    </section>
+
+    <section class="saved-section" id="savedSection" hidden>
+      <div class="saved-heading"><div><span class="panel-kicker">YOUR COLLECTION</span><h2>Saved connections</h2></div><button id="closeFavorites" class="text-button" type="button">Close ×</button></div>
+      <div class="saved-grid" id="savedGrid"></div>
+      <p class="empty-saved" id="emptySaved">No saved profiles yet. Tap the heart on a profile to keep it here.</p>
+    </section>
+
+    <footer class="footer"><span>PEOPLEPULSE © 2026</span><span>POWERED BY <a href="https://randomuser.me/" target="_blank" rel="noopener">RANDOMUSER.ME API</a></span><span>MADE FOR CURIOUS MINDS</span></footer>
+  </main>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+</body>
+</html>
